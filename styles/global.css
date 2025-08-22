@@ -1,0 +1,27 @@
+:root {
+  /* Primary Colors */
+  --black: #000000; /* Header, Footer, Primary Buttons */
+  --white: #ffffff; /* Header, Footer, Primary Buttons */
+  --deep-ocean-blue: #0d3b66; /* Header, Footer, Primary Buttons */
+  --marine-blue: #1e6091; /* Navbar, Call-to-Action Buttons */
+  --snorkel-blue: #4da6ff; /* Hover Effects, Links, Icons */
+
+  /* Accent Colors */
+  --pepe-green: #4c7737; /* Highlights, Secondary Buttons */
+  --reef-orange: #d2691e; /* Accents, Notifications */
+
+  /* Supporting Colors */
+  --light-bubble-blue: #a3dff7; /* Background Sections, Hover States */
+  --sand-beige: #f5f3ef; /* Main Background, Content Areas */
+
+  /* Optional: Text Colors */
+  --text-dark: #0d3b66; /* Main Text */
+  --text-light: #ffffff; /* Inverted Text on Dark BG */
+}
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}

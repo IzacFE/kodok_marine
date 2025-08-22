@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kodok Marine</title>
+    <script
+      src="https://kit.fontawesome.com/8a5d25796a.js"
+      crossorigin="anonymous"
+    ></script>
+    <link rel="stylesheet" href="styles/global.css" media="all" />
+    <link rel="stylesheet" href="styles/home.css" media="all" />
+    <script src="components/shared/navbar/navbar.component.js"></script>
+    <script src="components/shared/template/page-template.component.js"></script>
+    <script src="components/smart-component/calculators/asw-calculator.component.js"></script>
+    <script src="components/shared/footer/footer.component.js"></script>
+  </head>
+  <body>
+    <wc-navbar></wc-navbar>
+    <!-- Hero Section -->
+    <section class="section-1__wrapper">
+      <wc-template>
+        <div class="hero">
+          <div class="hero-banner">
+            <h1 class="hero-banner__title">Kodok Marine</h1>
+            <p class="hero-banner__desc">
+              Dive Deeper Into the Ocean — From Reef Tanks to Real Reefs
+            </p>
+            <p class="hero-banner__info">
+              Explore reef aquariums, coral care, saltwater fish, and underwater
+              adventures.
+            </p>
+          </div>
+        </div>
+
+        <div class="container">
+          <!-- Left Column -->
+          <div class="sidebar">
+            <h2>TODAY'S PICKS</h2>
+            <div class="pick">
+              <img src="https://via.placeholder.com/60" alt="" />
+              <div class="pick-text">
+                How a simple cold could bring cancer back
+              </div>
+            </div>
+            <div class="pick">
+              <img src="https://via.placeholder.com/60" alt="" />
+              <div class="pick-text">This giant bug is real...</div>
+            </div>
+            <!-- Add more picks here -->
+          </div>
+
+          <!-- Right Column -->
+          <div class="main">
+            <div class="big-article">
+              <img src="https://via.placeholder.com/800x400" alt="" />
+              <div class="overlay">
+                Appendix cancer is rare—but it has quadrupled in millennials
+              </div>
+            </div>
+            <div class="small-article">
+              <h3>Finding light in Hiroshima's legacy</h3>
+            </div>
+            <div class="small-article">
+              <h3>
+                Did ancient Romans collect fossils? New discovery offers a clue.
+              </h3>
+            </div>
+          </div>
+        </div>
+      </wc-template>
+    </section>
+
+    <asw-calculator></asw-calculator>
+
+    <wc-footer></wc-footer>
+  </body>
+</html>

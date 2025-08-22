@@ -1,0 +1,83 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+.site-footer {
+  background-color: #000;
+  color: #fff;
+  padding: 40px 20px 0;
+
+  a {
+    color: #ccc;
+    text-decoration: none;
+    transition: color 0.2s;
+
+    &:hover {
+      color: #00bcd4;
+    }
+  }
+
+  .site-footer__container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .site-footer__brand {
+    flex: 1 1 300px;
+
+    .site-footer__logo {
+      max-width: 150px;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    p {
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: #aaa;
+    }
+  }
+
+  .site-footer__links,
+  .site-footer__social {
+    flex: 1 1 200px;
+
+    h4 {
+      margin-bottom: 10px;
+      font-size: 1rem;
+      color: #fff;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+
+      li {
+        margin-bottom: 8px;
+      }
+
+      a i {
+        margin-right: 6px;
+      }
+    }
+  }
+
+  .site-footer__bottom {
+    text-align: center;
+    padding: 15px 0;
+    margin-top: 20px;
+    border-top: 1px solid #222;
+
+    p {
+      font-size: 0.8rem;
+      color: #666;
+      margin: 0;
+    }
+  }
+}

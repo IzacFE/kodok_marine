@@ -1,0 +1,243 @@
+.section-1__wrapper {
+  background-color: var(--black);
+  .hero {
+    padding: 15px 10px;
+    height: 200px;
+    /* background-color: var(--black); */
+    display: grid;
+    place-items: center;
+    text-align: center;
+
+    .hero-banner {
+      .hero-banner__title {
+        color: var(--sand-beige);
+      }
+
+      .hero-banner__desc {
+        color: var(--sand-beige);
+      }
+    }
+  }
+}
+
+.container {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 20px;
+  padding: 20px;
+}
+
+/* Left Column (Today's Picks list) */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.sidebar h2 {
+  font-size: 1.2rem;
+  font-weight: bold;
+  border-left: 3px solid yellow;
+  padding-left: 8px;
+}
+.pick {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.pick img {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+}
+.pick-text {
+  font-size: 0.85rem;
+}
+
+/* Right Column (Grid of articles) */
+.main {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 20px;
+}
+
+.big-article {
+  grid-column: 1 / span 2;
+  position: relative;
+}
+.big-article img {
+  width: 100%;
+  display: block;
+}
+.big-article .overlay {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.small-article {
+  background: #fff;
+  color: #000;
+  padding: 15px;
+}
+
+.section-2__wrapper {
+  background: #000; /* black background like NatGeo */
+  color: #fff;
+  padding: 50px 0;
+  text-align: center;
+  font-family: Arial, sans-serif;
+
+  .section-2__ctn {
+    h2 {
+      font-size: 2rem;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    p {
+      max-width: 700px;
+      margin: 0 auto 30px;
+      font-size: 1rem;
+      color: #ccc;
+    }
+  }
+
+  .feature-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 auto 40px;
+    max-width: 600px;
+    color: #ccc;
+
+    li {
+      margin: 10px 0;
+    }
+  }
+
+  .swiper-container {
+    width: 90%;
+    max-width: 1200px;
+    padding-bottom: 60px;
+
+    .swiper-slide {
+      background: #000;
+      border-radius: 6px;
+      overflow: hidden;
+      position: relative;
+      transition: transform 0.3s ease;
+
+      img {
+        width: 100%;
+        display: block;
+      }
+
+      &:hover {
+        transform: scale(1.05);
+      }
+
+      &::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 40%;
+        background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+      }
+
+      .watch-now-btn {
+        position: absolute;
+        bottom: 15px;
+        left: 15px;
+        background: #ffcc00;
+        color: #000;
+        padding: 6px 12px;
+        font-size: 0.85rem;
+        font-weight: bold;
+        border-radius: 3px;
+        text-transform: uppercase;
+      }
+    }
+  }
+
+  .swiper-button-prev,
+  .swiper-button-next {
+    color: #fff;
+    top: 40%;
+
+    &:hover {
+      color: #ffcc00; /* NatGeo yellow hover */
+    }
+  }
+}
+
+/* diving layout */
+.diving-section {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 20px;
+
+  &.reverse {
+    flex-direction: row-reverse;
+  }
+
+  .image-container {
+    flex: 1 1 400px;
+
+    img {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      display: block;
+    }
+  }
+
+  .content-container {
+    flex: 1 1 400px;
+
+    h2 {
+      color: #003366;
+      margin-bottom: 10px;
+    }
+
+    p {
+      margin-bottom: 15px;
+      line-height: 1.5;
+    }
+
+    .icon-row {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+
+      .icon-box {
+        width: 60px;
+        aspect-ratio: 1/1;
+        background-color: #ccc;
+        border-radius: 6px;
+      }
+    }
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .container {
+    grid-template-columns: 1fr;
+  }
+  .sidebar {
+    order: 2;
+  }
+  .main {
+    order: 1;
+    grid-template-columns: 1fr;
+  }
+  .big-article {
+    grid-column: auto;
+  }
+}

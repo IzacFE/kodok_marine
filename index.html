@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kodok Marine</title>
+    <script
+      src="https://kit.fontawesome.com/8a5d25796a.js"
+      crossorigin="anonymous"
+    ></script>
+    <link rel="stylesheet" href="styles/global.css" media="all" />
+    <link rel="stylesheet" href="styles/home.css" media="all" />
+    <script src="components/shared/navbar/navbar.component.js"></script>
+    <script src="components/shared/template/page-template.component.js"></script>
+    <script src="components/shared/footer/footer.component.js"></script>
+  </head>
+  <body>
+    <wc-navbar></wc-navbar>
+    <!-- Hero Section -->
+    <section class="section-1__wrapper">
+      <wc-template>
+        <div class="hero">
+          <div class="hero-banner">
+            <h1 class="hero-banner__title">Kodok Marine</h1>
+            <p class="hero-banner__desc">
+              Dive Deeper Into the Ocean — From Reef Tanks to Real Reefs
+            </p>
+            <p class="hero-banner__info">
+              Explore reef aquariums, coral care, saltwater fish, and underwater
+              adventures.
+            </p>
+          </div>
+        </div>
+
+        <div class="container">
+          <!-- Left Column -->
+          <div class="sidebar">
+            <h2>TODAY'S PICKS</h2>
+            <div class="pick">
+              <img src="https://via.placeholder.com/60" alt="" />
+              <div class="pick-text">
+                How a simple cold could bring cancer back
+              </div>
+            </div>
+            <div class="pick">
+              <img src="https://via.placeholder.com/60" alt="" />
+              <div class="pick-text">This giant bug is real...</div>
+            </div>
+            <!-- Add more picks here -->
+          </div>
+
+          <!-- Right Column -->
+          <div class="main">
+            <div class="big-article">
+              <img src="https://via.placeholder.com/800x400" alt="" />
+              <div class="overlay">
+                Appendix cancer is rare—but it has quadrupled in millennials
+              </div>
+            </div>
+            <div class="small-article">
+              <h3>Finding light in Hiroshima's legacy</h3>
+            </div>
+            <div class="small-article">
+              <h3>
+                Did ancient Romans collect fossils? New discovery offers a clue.
+              </h3>
+            </div>
+          </div>
+        </div>
+      </wc-template>
+    </section>
+
+    <!-- Reefing Section -->
+    <section class="section-2__wrapper">
+      <wc-template>
+        <div class="section-2__left">
+          <img src="images/reef.jpg" alt="Reef Aquarium" />
+        </div>
+        <div class="section-2__ctn">
+          <h2>Reefing Tools & Resources</h2>
+          <p>
+            Whether you're starting your first nano reef or managing a thriving
+            mixed reef tank, our calculators and guides help you keep your
+            corals and fish healthy.
+          </p>
+        </div>
+        <ul class="feature-list">
+          <li>
+            <i class="fas fa-ruler-combined"></i>
+            <strong>Tank Volume Calculator</strong> — Accurate capacity for
+            perfect dosing.
+          </li>
+          <li>
+            <i class="fas fa-water"></i>
+            <strong>ASW Mix Calculator</strong> — Achieve ideal salinity for
+            your livestock.
+          </li>
+          <li>
+            <i class="fas fa-filter"></i>
+            <strong>Sump Calculator</strong> — Plan efficient filtration
+            systems.
+          </li>
+        </ul>
+
+        <link rel="stylesheet" href="styles/swiper-bundle.min.css" />
+        <style>
+          .swiper-container {
+            width: 750px;
+            overflow: clip;
+            padding-left: 34px;
+          }
+          .swiper-slide {
+            width: 300px;
+          }
+        </style>
+        <!-- Slider main container -->
+        <div class="swiper-container">
+          <!-- Additional required wrapper -->
+          <div class="swiper-wrapper">
+            <!-- Slides -->
+            <div class="swiper-slide">
+              <img
+                src="http://marveltheme.com/tf/html/appai/appai/img/app-screenshots/10.jpg"
+                alt=""
+              />
+            </div>
+            <div class="swiper-slide">
+              <img
+                src="http://marveltheme.com/tf/html/appai/appai/img/app-screenshots/11.jpg"
+                alt=""
+              />
+            </div>
+            <div class="swiper-slide">
+              <img
+                src="http://marveltheme.com/tf/html/appai/appai/img/app-screenshots/12.jpg"
+                alt=""
+              />
+            </div>
+            <div class="swiper-slide">
+              <img
+                src="http://marveltheme.com/tf/html/appai/appai/img/app-screenshots/12.jpg"
+                alt=""
+              />
+            </div>
+            <div class="swiper-slide">
+              <img
+                src="http://marveltheme.com/tf/html/appai/appai/img/app-screenshots/12.jpg"
+                alt=""
+              />
+            </div>
+          </div>
+          <!-- If we need navigation buttons -->
+          <div class="swiper-button-prev"></div>
+          <div class="swiper-button-next"></div>
+        </div>
+
+        <script src="scripts/swiper-bundle.min.js"></script>
+        <script>
+          var mySwiper = new Swiper(".swiper-container", {
+            loop: true,
+            speed: 1000,
+            autoplay: {
+              delay: 3000,
+            },
+            effect: "coverflow",
+            grabCursor: true,
+            centeredSlides: true,
+            slidesPerView: 2,
+            coverflowEffect: {
+              rotate: 0,
+              stretch: 80,
+              depth: 200,
+              modifier: 1,
+              slideShadows: false,
+            },
+
+            // Navigation arrows
+            navigation: {
+              nextEl: ".swiper-button-next",
+              prevEl: ".swiper-button-prev",
+            },
+          });
+        </script>
+      </wc-template>
+    </section>
+
+    <wc-template style="background-color: var(--black)">
+      <!-- Freediving Section -->
+      <section class="diving-section">
+        <div class="image-container">
+          <img src="freediving.jpg" alt="Freedivers underwater" />
+        </div>
+
+        <div class="content-container">
+          <h2>What is Freediving?</h2>
+          <p>
+            Explore the ocean on a single breath — from shallow coral gardens to
+            mysterious drop-offs. We share tips, safety guides, and personal
+            experiences to help you dive longer and deeper.
+          </p>
+          <p>
+            If you think freediving is just like snorkeling (but going really
+            deep) - think again. Freediving is an entirely different way to
+            experience the underwater world. You’ll dive deeper, stay down
+            longer, and feel part of the ocean itself.
+          </p>
+
+          <div class="icon-row">
+            <div class="icon-box"></div>
+            <div class="icon-box"></div>
+            <div class="icon-box"></div>
+            <div class="icon-box"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Scubadiving Section -->
+      <section class="diving-section reverse">
+        <div class="image-container">
+          <img src="freediving.jpg" alt="Freedivers underwater" />
+        </div>
+
+        <div class="content-container">
+          <h2>Scuba Diving Journeys</h2>
+          <p>
+            Take a closer look at the marine life we protect and admire. Our
+            scuba stories bring you face-to-face with vibrant corals, exotic
+            fish, and the hidden beauty of the underwater world.
+          </p>
+
+          <div class="icon-row">
+            <div class="icon-box"></div>
+            <div class="icon-box"></div>
+            <div class="icon-box"></div>
+            <div class="icon-box"></div>
+          </div>
+        </div>
+      </section>
+    </wc-template>
+    <wc-footer></wc-footer>
+  </body>
+</html>

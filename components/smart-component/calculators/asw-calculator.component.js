@@ -1,160 +1,199 @@
-class ASWCalculator extends HTMLElement {
+class AswCalculator extends HTMLElement {
   constructor() {
     super();
     this.attachShadow({ mode: "open" });
-    this.shadowRoot.innerHTML = `
-      <style>
-        .floating-btn { position: fixed; bottom: 20px; right: 20px; background: yellow; border-radius: 50%; width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 4px 8px rgba(0,0,0,0.2); font-size: 24px; }
-        .calculator { position: fixed; bottom: 100px; right: 20px; background: white; border: 1px solid #ccc; border-radius: 12px; padding: 16px; box-shadow: 0 4px 16px rgba(0,0,0,0.3); display: none; max-width: 320px; font-family: sans-serif; }
-        .calculator h3 { margin-top: 0; font-size: 18px; }
-        .calculator label { display: block; margin: 8px 0 4px; }
-        .calculator input, .calculator select { width: 100%; padding: 6px; border: 1px solid #aaa; border-radius: 6px; }
-        .calculator button { margin-top: 12px; padding: 8px; border: none; border-radius: 6px; cursor: pointer; }
-        .apply-btn { background: #4CAF50; color: white; }
-        .remember-btn { background: #2196F3; color: white; margin-left: 4px; }
-        .hint { font-size: 12px; color: #555; }
-      </style>
-      <div class="floating-btn" title="ASW Calculator">⚡</div>
-      <div class="calculator">
-        <h3>ASW Calculator</h3>
-        <label>Volume (L):</label>
-        <input type="number" id="volume" placeholder="e.g., 10" min="0" step="0.1" value="10">
-
-        <label>Current Salinity (SG 1000–1035):</label>
-        <input type="number" id="currentSG" placeholder="e.g., 1000 for RODI" min="1000" max="1035" step="1" value="1000">
-        <div class="hint">Use <b>1000</b> for fresh RODI (new mix).</div>
-
-        <label>Target Salinity (SG 1000–1035):</label>
-        <input type="number" id="targetSG" placeholder="e.g., 1025" min="1000" max="1035" step="1" value="1025">
-
-        <label>Brand Factor (g/L @ SG 1025):</label>
-        <input type="number" id="brandFactor" min="10" max="60" step="0.1" value="35">
-
-        <label>Result Unit:</label>
-        <select id="unit">
-          <option value="g">Grams (g)</option>
-          <option value="kg">Kilograms (kg)</option>
-          <option value="lb">Pounds (lb)</option>
-          <option value="oz">Ounces (oz)</option>
-        </select>
-
-        <button class="apply-btn">Apply</button>
-        <button class="remember-btn">Remember</button>
-        <div id="result"></div>
-      </div>
-    `;
   }
 
   connectedCallback() {
-    const btn = this.shadowRoot.querySelector(".floating-btn");
-    const calc = this.shadowRoot.querySelector(".calculator");
-    const applyBtn = this.shadowRoot.querySelector(".apply-btn");
-    const rememberBtn = this.shadowRoot.querySelector(".remember-btn");
-    const unitSelect = this.shadowRoot.querySelector("#unit");
-    const resultBox = this.shadowRoot.querySelector("#result");
+    this.shadowRoot.innerHTML = `
+      <style>
+        .calc-section {
+          max-width: 400px;
+          margin: 20px auto;
+          padding: 20px;
+          border-radius: 12px;
+          box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+          background: #fff;
+          font-family: Arial, sans-serif;
+        }
+        .calc-section h2 {
+          font-size: 1.2rem;
+          margin-bottom: 15px;
+        }
+        .calc-section label {
+          display: block;
+          margin-bottom: 10px;
+        }
+        .calc-section input, 
+        .calc-section select, 
+        .calc-section button {
+          width: 100%;
+          margin-top: 5px;
+          padding: 6px;
+          box-sizing: border-box;
+        }
+        .calc-section button {
+          margin-top: 10px;
+          border: none;
+          border-radius: 6px;
+          background: #0077cc;
+          color: white;
+          cursor: pointer;
+          transition: background 0.3s;
+        }
+        .calc-section button:hover {
+          background: #005fa3;
+        }
+      </style>
 
-    // Toggle calculator visibility
-    btn.addEventListener("click", () => {
-      calc.style.display =
-        calc.style.display === "none" || !calc.style.display ? "block" : "none";
+      <section class="calc-section">
+        <h2>ASW Calculator</h2>
+        
+        <label>Brand:
+          <select id="brand">
+            <option value="custom">Custom</option>
+            <option value="blueTreasure">Blue Treasure</option>
+            <option value="redSeaSalt">Red Sea Salt</option>
+            <option value="redSeaCoralPro">Red Sea Coral Pro</option>
+            <option value="aquaforest">Aquaforest Reef Salt</option>
+          </select>
+        </label>
+
+        <label>Volume (L): 
+          <input type="number" id="volume" value="10">
+        </label>
+        
+        <label>Current Salinity (SG 1000–1035): 
+          <input type="number" id="current" value="1000">
+          <small>Use 1000 for fresh RODI (new mix).</small>
+        </label>
+        
+        <label>Target Salinity (SG 1000–1035): 
+          <input type="number" id="target" value="1025">
+        </label>
+        
+        <label>Brand Factor (g/L @ SG 1025): 
+          <input type="number" id="factor" value="35">
+        </label>
+        
+        <label>Result Unit: 
+          <select id="unit">
+            <option value="g">Grams (g)</option>
+            <option value="kg">Kilograms (kg)</option>
+            <option value="lb">Pounds (lb)</option>
+            <option value="oz">Ounces (oz)</option>
+          </select>
+        </label>
+        
+        <button id="apply">Apply</button>
+        
+        <p id="result"></p>
+      </section>
+    `;
+
+    // Event listeners
+    this.shadowRoot.querySelector("#brand").addEventListener("change", () => {
+      this.updateFactor();
+      this.save();
+    });
+    this.shadowRoot
+      .querySelector("#apply")
+      .addEventListener("click", () => this.calculate());
+
+    // Auto-save on input change
+    this.shadowRoot.querySelectorAll("input, select").forEach((el) => {
+      el.addEventListener("input", () => this.save());
+      el.addEventListener("change", () => this.save());
     });
 
-    // Load remembered values
-    const saved = JSON.parse(localStorage.getItem("aswCalc"));
-    if (saved) {
-      if (saved.volume)
-        this.shadowRoot.querySelector("#volume").value = saved.volume;
-      if (saved.currentSG)
-        this.shadowRoot.querySelector("#currentSG").value = saved.currentSG;
-      if (saved.targetSG)
-        this.shadowRoot.querySelector("#targetSG").value = saved.targetSG;
-      if (saved.brandFactor)
-        this.shadowRoot.querySelector("#brandFactor").value = saved.brandFactor;
-      if (saved.unit) unitSelect.value = saved.unit;
+    this.load();
+  }
+
+  updateFactor() {
+    const brand = this.shadowRoot.querySelector("#brand").value;
+    const factorInput = this.shadowRoot.querySelector("#factor");
+    let factor = 35;
+
+    switch (brand) {
+      case "blueTreasure":
+        factor = (6700 / 190).toFixed(2);
+        break;
+      case "redSeaSalt":
+        factor = (7000 / 210).toFixed(2);
+        break;
+      case "redSeaCoralPro":
+        factor = (7000 / 210).toFixed(2);
+        break;
+      case "aquaforest":
+        factor = (390 / 10).toFixed(2);
+        break;
     }
 
-    const clampSG = (v) => {
-      v = Math.round(Number(v) || 1000);
-      if (v < 1000) v = 1000;
-      if (v > 1035) v = 1035; // safety bounds
-      return v;
+    factorInput.value = factor;
+
+    // Lock or unlock factor field
+    factorInput.disabled = brand !== "custom";
+  }
+
+  calculate() {
+    const V = parseFloat(this.shadowRoot.querySelector("#volume").value);
+    const SGc = parseFloat(this.shadowRoot.querySelector("#current").value);
+    const SGt = parseFloat(this.shadowRoot.querySelector("#target").value);
+    const factor = parseFloat(this.shadowRoot.querySelector("#factor").value);
+    const unit = this.shadowRoot.querySelector("#unit").value;
+
+    let grams = ((V * (SGt - SGc)) / (1025 - 1000)) * factor;
+    if (grams < 0) grams = 0;
+
+    let converted = grams,
+      suffix = "g";
+    if (unit === "kg") {
+      converted = grams / 1000;
+      suffix = "kg";
+    }
+    if (unit === "lb") {
+      converted = grams / 453.592;
+      suffix = "lb";
+    }
+    if (unit === "oz") {
+      converted = grams / 28.3495;
+      suffix = "oz";
+    }
+
+    this.shadowRoot.querySelector(
+      "#result"
+    ).innerHTML = `You need to add <b>${converted.toFixed(
+      2
+    )} ${suffix}</b> of salt mix.`;
+  }
+
+  save() {
+    const values = {
+      brand: this.shadowRoot.querySelector("#brand").value,
+      volume: this.shadowRoot.querySelector("#volume").value,
+      current: this.shadowRoot.querySelector("#current").value,
+      target: this.shadowRoot.querySelector("#target").value,
+      factor: this.shadowRoot.querySelector("#factor").value,
+      unit: this.shadowRoot.querySelector("#unit").value,
     };
+    localStorage.setItem("aswCalc", JSON.stringify(values));
+  }
 
-    // Convert grams to selected unit
-    const toUnit = (grams, unit) => {
-      switch (unit) {
-        case "kg":
-          return [grams / 1000, "kg"];
-        case "lb":
-          return [grams * 0.00220462, "lb"];
-        case "oz":
-          return [grams * 0.035274, "oz"];
-        default:
-          return [grams, "g"];
-      }
-    };
+  load() {
+    const saved = JSON.parse(localStorage.getItem("aswCalc") || "{}");
+    if (saved.brand)
+      this.shadowRoot.querySelector("#brand").value = saved.brand;
+    if (saved.volume)
+      this.shadowRoot.querySelector("#volume").value = saved.volume;
+    if (saved.current)
+      this.shadowRoot.querySelector("#current").value = saved.current;
+    if (saved.target)
+      this.shadowRoot.querySelector("#target").value = saved.target;
+    if (saved.factor)
+      this.shadowRoot.querySelector("#factor").value = saved.factor;
+    if (saved.unit) this.shadowRoot.querySelector("#unit").value = saved.unit;
 
-    let lastGrams = 0;
-
-    // Core calculation (brand-calibrated):
-    // ratio(sg) = (sg - 1000) / 25 so that sg=1025 → ratio=1 (i.e., brandFactor grams per liter)
-    // grams_needed = volume_L * brandFactor * max(0, ratio(target) - ratio(current))
-    const calcGrams = () => {
-      const volume = Number(
-        this.shadowRoot.querySelector("#volume").value || 0
-      );
-      let currentSG = clampSG(
-        this.shadowRoot.querySelector("#currentSG").value
-      );
-      let targetSG = clampSG(this.shadowRoot.querySelector("#targetSG").value);
-      const brandFactor = Number(
-        this.shadowRoot.querySelector("#brandFactor").value || 35
-      );
-
-      if (!volume || volume <= 0) {
-        resultBox.textContent = "⚠️ Enter volume in liters.";
-        return 0;
-      }
-
-      const ratio = (sg) => Math.max(0, (sg - 1000) / 25);
-      const delta = Math.max(0, ratio(targetSG) - ratio(currentSG));
-      const grams = volume * brandFactor * delta;
-      return grams;
-    };
-
-    const render = () => {
-      const grams = calcGrams();
-      lastGrams = grams;
-      const [val, u] = toUnit(grams, unitSelect.value);
-      resultBox.innerHTML =
-        grams > 0
-          ? `You need to add <b>${val.toFixed(2)} ${u}</b> of salt mix.`
-          : `No additional salt needed.`;
-    };
-
-    applyBtn.addEventListener("click", render);
-    unitSelect.addEventListener("change", () => {
-      if (lastGrams >= 0) {
-        const [val, u] = toUnit(lastGrams, unitSelect.value);
-        resultBox.innerHTML =
-          lastGrams > 0
-            ? `You need to add <b>${val.toFixed(2)} ${u}</b> of salt mix.`
-            : `No additional salt needed.`;
-      }
-    });
-
-    rememberBtn.addEventListener("click", () => {
-      const data = {
-        volume: this.shadowRoot.querySelector("#volume").value,
-        currentSG: this.shadowRoot.querySelector("#currentSG").value,
-        targetSG: this.shadowRoot.querySelector("#targetSG").value,
-        brandFactor: this.shadowRoot.querySelector("#brandFactor").value,
-        unit: unitSelect.value,
-      };
-      localStorage.setItem("aswCalc", JSON.stringify(data));
-      resultBox.textContent = "✅ Values remembered!";
-    });
+    this.updateFactor();
   }
 }
-
-customElements.define("asw-calculator", ASWCalculator);
+customElements.define("asw-calculator", AswCalculator);

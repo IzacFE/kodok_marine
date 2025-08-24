@@ -1,0 +1,14 @@
+.section-1__wrapper {
+  .hero {
+    min-height: calc(100svh - 200px);
+    padding: 15px 10px;
+
+    .hero-banner {
+      .hero-banner__title {
+      }
+
+      .hero-banner__desc {
+      }
+    }
+  }
+}

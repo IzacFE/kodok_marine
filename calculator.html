@@ -9,10 +9,13 @@
       crossorigin="anonymous"
     ></script>
     <link rel="stylesheet" href="styles/global.css" media="all" />
-    <link rel="stylesheet" href="styles/home.css" media="all" />
+    <link rel="stylesheet" href="styles/calculator.css" media="all" />
     <script src="components/shared/navbar/navbar.component.js"></script>
     <script src="components/shared/template/page-template.component.js"></script>
+    <script src="components/smart-component/calculators/tank-volume-calculator.component.js"></script>
+    <script src="components/smart-component/calculators/sump-volume-calculator.component.js"></script>
     <script src="components/smart-component/calculators/asw-calculator.component.js"></script>
+    <script src="components/shared/tab/tab.component.js"></script>
     <script src="components/shared/footer/footer.component.js"></script>
   </head>
   <body>
@@ -30,48 +33,22 @@
               Explore reef aquariums, coral care, saltwater fish, and underwater
               adventures.
             </p>
-          </div>
-        </div>
 
-        <div class="container">
-          <!-- Left Column -->
-          <div class="sidebar">
-            <h2>TODAY'S PICKS</h2>
-            <div class="pick">
-              <img src="https://via.placeholder.com/60" alt="" />
-              <div class="pick-text">
-                How a simple cold could bring cancer back
-              </div>
-            </div>
-            <div class="pick">
-              <img src="https://via.placeholder.com/60" alt="" />
-              <div class="pick-text">This giant bug is real...</div>
-            </div>
-            <!-- Add more picks here -->
-          </div>
-
-          <!-- Right Column -->
-          <div class="main">
-            <div class="big-article">
-              <img src="https://via.placeholder.com/800x400" alt="" />
-              <div class="overlay">
-                Appendix cancer is rare—but it has quadrupled in millennials
-              </div>
-            </div>
-            <div class="small-article">
-              <h3>Finding light in Hiroshima's legacy</h3>
-            </div>
-            <div class="small-article">
-              <h3>
-                Did ancient Romans collect fossils? New discovery offers a clue.
-              </h3>
-            </div>
+            <wc-tab>
+              <tab-item title="TANK" active>
+                <tank-volume-calculator></tank-volume-calculator>
+              </tab-item>
+              <tab-item title="SUMP">
+                <sump-volume-calculator></sump-volume-calculator>
+              </tab-item>
+              <tab-item title="ASW">
+                <asw-calculator></asw-calculator>
+              </tab-item>
+            </wc-tab>
           </div>
         </div>
       </wc-template>
     </section>
-
-    <asw-calculator></asw-calculator>
 
     <wc-footer></wc-footer>
   </body>
